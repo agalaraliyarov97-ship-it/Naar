@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ƏSAS MENYU</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+  <div class="bg-orb bg-orb-1"></div>
+  <div class="bg-orb bg-orb-2"></div>
+  <div class="bg-grid"></div>
+
+  <div class="phone-frame">
+    <header class="top-bar">
+      <h1>ƏSAS MENYU</h1>
+      <div class="avatar" id="avatar-badge" title="Hesab məlumatı">NA</div>
+    </header>
+
+    <main class="menu-stack">
+      <!-- 1.1 OYUNLAR -->
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <div class="panel-title">OYUNLAR</div>
+          </div>
+          <button class="btn-primary" id="quick-play">Oyuna Başla</button>
+        </div>
+
+        <div class="cards-3">
+          <button class="game-card" data-game="worldguessr">
+            <span class="icon">🌐</span>
+            <strong>WorldGuessr</strong>
+            <small>(Xəritə Təxmini)</small>
+          </button>
+          <button class="game-card" data-game="wenware">
+            <span class="icon">⏳</span>
+            <strong>WenWare</strong>
+            <small>(Tarix və Zaman)</small>
+          </button>
+          <button class="game-card" data-game="borders">
+            <span class="icon">🏳️</span>
+            <strong>Bayraq və Sərhədlər</strong>
+            <small>(Coğrafiya və Xəritə)</small>
+          </button>
+        </div>
+      </section>
+
+      <!-- 1.2 PARAMETRLƏR -->
+      <section class="panel panel-accent">
+        <button class="accordion-head" id="toggle-settings">
+          <span>⚙️ 1.2 PARAMETRLƏR</span>
+          <span>⌄</span>
+        </button>
+        <div class="accordion-body" id="settings-body">
+          <label>
+            Səs səviyyəsi: <span id="vol-value">70</span>%
+            <input type="range" id="vol-range" min="0" max="100" value="70" />
+          </label>
+          <div class="meta-row">44.1 kHs • 48 kHs • Hs</div>
+        </div>
+      </section>
+
+      <!-- 1.3 HESAB -->
+      <section class="panel">
+        <div class="panel-title">👤 1.3 HESAB</div>
+        <div class="status-line" id="account-status">Hesab: Qonaq</div>
+      </section>
+
+      <!-- 1.4 MƏLUMAT -->
+      <section class="panel info-row">
+        <span>ⓘ 1.4 MƏLUMAT</span>
+        <button class="chip" id="btn-about">ⓘ Haqqımızda</button>
+      </section>
+    </main>
+
+    <!-- Oyun açılacağı pəncərə -->
+    <div class="modal hidden" id="game-modal">
+      <div class="modal-box">
+        <div class="modal-top">
+          <h2 id="modal-title">Oyun</h2>
+          <button id="close-modal">✕</button>
+        </div>
+        <div id="modal-content"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
