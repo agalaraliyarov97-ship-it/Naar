@@ -51,6 +51,10 @@ function openModal(title, html) {
   modal.classList.remove("hidden");
 }
 
+function renderHearts(lives) {
+  return "❤️".repeat(lives) + "🖤".repeat(Math.max(0, 3 - lives));
+}
+
 // 1. BAYRAQ VƏ SƏRHƏDLƏR (15 ÖLKƏ + 3 CAN)
 const BORDER_DATA = [
   { name: "Azərbaycan", flag: "🇦🇿", borders: ["Rusiya", "Gürcüstan", "İran", "Ermənistan", "Türkiyə"] },
@@ -78,10 +82,6 @@ const BORDER_POOL = [
 let borderScore = Number(localStorage.getItem("border_score") || 0);
 let borderLives = 3;
 let borderRound = 1;
-
-function renderHearts(lives) {
-  return "❤️".repeat(lives) + "🖤".repeat(Math.max(0, 3 - lives));
-}
 
 function renderBordersGame() {
   if (borderLives <= 0) {
@@ -312,44 +312,140 @@ function renderWorldGuessrGame() {
   });
 }
 
-// 3. WENWARE (TARİX VƏ ZAMAN)
-const WEN_DATA = [
-  { event: "İlk insanın Aya enişi", year: 1969 },
-  { event: "Azərbaycan Xalq Cümhuriyyətinin elanı", year: 1918 },
-  { event: "Berlin divarının yıxılması", year: 1989 },
-  { event: "Titanic-in batması", year: 1912 }
+// 3. WENWARE — HANSI DAHA ƏVVƏL OLUB? (18 SUAL + 3 CAN)
+const WEN_PAIRS = [
+  { a: { text: "Oksford Universitetinin qurulması", year: 1096 }, b: { text: "Aztek İmperiyasının yaranması", year: 1428 } },
+  { a: { text: "Titanic gəmisinin batması", year: 1912 }, b: { text: "İlk insanın Aya enişi", year: 1969 } },
+  { a: { text: "Azərbaycan Xalq Cümhuriyyətinin elanı", year: 1918 }, b: { text: "Türkiyə Cümhuriyyətinin elanı", year: 1923 } },
+  { a: { text: "Bakı metrosunun açılışı", year: 1967 }, b: { text: "İlk insanın Aya enişi", year: 1969 } },
+  { a: { text: "İlk futbol Dünya Çempionatı", year: 1930 }, b: { text: "İkinci Dünya Müharibəsinin başlanması", year: 1939 } },
+  { a: { text: "YouTube-un yaranması", year: 2005 }, b: { text: "İlk iPhone-un təqdimatı", year: 2007 } },
+  { a: { text: "İlk e-poçtun göndərilməsi", year: 1971 }, b: { text: "Berlin divarının yıxılması", year: 1989 } },
+  { a: { text: "Bakıda ilk neft quyusunun qazılması (Bibiheybət)", year: 1848 }, b: { text: "İlk telefonun ixtirası (A. Bell)", year: 1876 } },
+  { a: { text: "Azərbaycanın Eurovision-da qələbəsi", year: 2011 }, b: { text: "Instagram-ın yaranması", year: 2010 } },
+  { a: { text: "Mona Liza tablosunun çəkilməsi", year: 1503 }, b: { text: "Şah İsmayıl Xətainin Səfəvilər dövlətini qurması", year: 1501 } },
+  { a: { text: "Qız Qalasının tikilməsi (XII əsr)", year: 1150 }, b: { text: "Nizami Gəncəvinin 'Xəmsə'sini tamamlaması", year: 1200 } },
+  { a: { text: "Azərbaycanın müstəqilliyini bərpa etməsi", year: 1991 }, b: { text: "İlk Google axtarış sisteminin açılması", year: 1998 } },
+  { a: { text: "Faks aparatının ixtirası", year: 1843 }, b: { text: "İlk avtomobilin (Benz) yaradılması", year: 1886 } },
+  { a: { text: "Çernobıl faciəsi", year: 1986 }, b: { text: "İnternetin (WWW) ictimaiyyətə açılması", year: 1991 } },
+  { a: { text: "Braziliyada Pele ilə ilk Dünya Çempionluğu", year: 1958 }, b: { text: "İlk insanın kosmosa uçuşu (Y. Qaqarin)", year: 1961 } },
+  { a: { text: "Microsoft şirkətinin yaranması", year: 1975 }, b: { text: "Apple şirkətinin yaranması", year: 1976 } },
+  { a: { text: "Qalileo Qalileyin teleskopla Ayı müşahidə etməsi", year: 1609 }, b: { text: "İsaak Nyutonun 'Qravitasiya' qanununu dərc etməsi", year: 1687 } },
+  { a: { text: "İlk 'Titanic' filminin (J. Cameron) çıxışı", year: 1997 }, b: { text: "PlayStation 2-nin satışa çıxması", year: 2000 } }
 ];
+
 let wenScore = Number(localStorage.getItem("wen_score") || 0);
+let wenLives = 3;
+let wenStreak = 0;
+let wenRound = 1;
+let wenPool = [];
+
+function shuffleWenPool() {
+  wenPool = [...WEN_PAIRS].sort(() => Math.random() - 0.5);
+}
 
 function renderWenWareGame() {
-  const item = WEN_DATA[Math.floor(Math.random() * WEN_DATA.length)];
+  if (wenLives <= 0) {
+    openModal(
+      "WenWare — Tarix və Zaman",
+      `
+        <div class="wen-stage">
+          <div class="border-flag-card">
+            <div class="border-flag">⏳</div>
+            <div>
+              <strong>Oyun başa çatdı</strong>
+              <div style="font-size:12px;color:#94a3b8">Canların bitdi • Ümumi xal: <b>${wenScore}</b></div>
+            </div>
+          </div>
+          <button type="button" id="wen-restart" class="btn-primary" style="width:100%">Yenidən başla (3 can)</button>
+        </div>
+      `
+    );
+    modalContent.querySelector("#wen-restart")?.addEventListener("click", () => {
+      wenLives = 3;
+      wenStreak = 0;
+      wenRound = 1;
+      shuffleWenPool();
+      renderWenWareGame();
+    });
+    return;
+  }
+
+  if (wenPool.length === 0) shuffleWenPool();
+  const pair = wenPool.pop();
+  const swap = Math.random() > 0.5;
+  const first = swap ? pair.b : pair.a;
+  const second = swap ? pair.a : pair.b;
+  const earlierKey = first.year < second.year ? "first" : "second";
 
   openModal(
-    "WenWare",
+    "WenWare — Tarix və Zaman",
     `
-      <p style="margin:0 0 8px">Hadisə: <b>${item.event}</b></p>
-      <input id="wen-year" type="number" min="1" max="2026" placeholder="İli yaz (məs: 1969)" style="width:100%;padding:10px;border-radius:8px;border:1px solid #2c3f63;background:#0f172a;color:#f1f5f9;margin-bottom:10px" />
-      <button type="button" id="wen-check" class="btn-primary" style="width:100%">Yoxla</button>
-      <p id="wen-result" style="margin:10px 0 0;font-size:13px">Ümumi xal: <b>${wenScore}</b></p>
+      <div class="wen-stage">
+        <div class="border-hud">
+          <span>Raund <b>#${wenRound}</b> • Xal: <b>${wenScore}</b> ${wenStreak >= 2 ? `• 🔥${wenStreak}` : ""}</span>
+          <span class="border-lives">${renderHearts(wenLives)}</span>
+        </div>
+        <p class="wen-question">Hansı hadisə <b>daha əvvəl</b> olub?</p>
+        <div class="wen-vs-grid">
+          <button type="button" class="wen-card" data-choice="first">
+            <span class="wen-card-title">${first.text}</span>
+            <span class="wen-card-year" id="wen-year-first">İl: ???</span>
+          </button>
+          <div class="wen-vs-badge">YOXSA</div>
+          <button type="button" class="wen-card" data-choice="second">
+            <span class="wen-card-title">${second.text}</span>
+            <span class="wen-card-year" id="wen-year-second">İl: ???</span>
+          </button>
+        </div>
+        <button type="button" id="wen-next" class="btn-primary hidden" style="width:100%">Növbəti sual</button>
+        <p id="wen-result" class="border-result">İki hadisədən daha köhnə olanına toxun.</p>
+      </div>
     `
   );
 
-  const btn = modalContent.querySelector("#wen-check");
-  btn?.addEventListener("click", () => {
-    if (btn.dataset.done === "1") return renderWenWareGame();
-    const val = Number(modalContent.querySelector("#wen-year")?.value);
-    if (!val) {
-      modalContent.querySelector("#wen-result").textContent = "Əvvəl il daxil et.";
-      return;
-    }
-    const diff = Math.abs(val - item.year);
-    const gained = Math.max(0, 500 - diff * 10);
-    wenScore += gained;
-    localStorage.setItem("wen_score", String(wenScore));
-    modalContent.querySelector("#wen-result").innerHTML =
-      `Düzgün il: <b>${item.year}</b> (fərq: ${diff} il, +${gained} xal) • Ümumi: <b>${wenScore}</b>`;
-    btn.dataset.done = "1";
-    btn.textContent = "Növbəti sual";
+  const cards = Array.from(modalContent.querySelectorAll(".wen-card"));
+  const nextBtn = modalContent.querySelector("#wen-next");
+  const resultEl = modalContent.querySelector("#wen-result");
+
+  cards.forEach((card) => {
+    card.addEventListener("click", () => {
+      if (card.disabled) return;
+      const choice = card.dataset.choice;
+      const isCorrect = choice === earlierKey;
+
+      cards.forEach((c) => {
+        c.disabled = true;
+        if (c.dataset.choice === earlierKey) c.classList.add("hit");
+        else if (c.dataset.choice === choice && !isCorrect) c.classList.add("miss");
+      });
+
+      modalContent.querySelector("#wen-year-first").textContent = `İl: ${first.year}`;
+      modalContent.querySelector("#wen-year-second").textContent = `İl: ${second.year}`;
+
+      if (isCorrect) {
+        wenStreak += 1;
+        const gained = 100 + Math.min(wenStreak, 5) * 20;
+        wenScore += gained;
+        resultEl.innerHTML = `✅ Doğru! (+${gained} xal${wenStreak >= 2 ? `, seriya 🔥${wenStreak}` : ""}) • Fərq: <b>${Math.abs(first.year - second.year)} il</b>`;
+      } else {
+        wenStreak = 0;
+        wenLives = Math.max(0, wenLives - 1);
+        resultEl.innerHTML = `💔 Səhv! Can itirdin • Fərq: <b>${Math.abs(first.year - second.year)} il</b>`;
+      }
+
+      localStorage.setItem("wen_score", String(wenScore));
+      const hudLives = modalContent.querySelector(".border-lives");
+      if (hudLives) hudLives.textContent = renderHearts(wenLives);
+
+      nextBtn?.classList.remove("hidden");
+      nextBtn.textContent = wenLives <= 0 ? "Nəticəyə bax" : "Növbəti sual";
+    });
+  });
+
+  nextBtn?.addEventListener("click", () => {
+    wenRound += 1;
+    renderWenWareGame();
   });
 }
 
@@ -362,7 +458,13 @@ document.querySelectorAll(".game-card").forEach((card) => {
       return renderBordersGame();
     }
     if (game === "worldguessr") return renderWorldGuessrGame();
-    if (game === "wenware") return renderWenWareGame();
+    if (game === "wenware") {
+      wenLives = 3;
+      wenStreak = 0;
+      wenRound = 1;
+      shuffleWenPool();
+      return renderWenWareGame();
+    }
   });
 });
 

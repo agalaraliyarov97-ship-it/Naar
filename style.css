@@ -374,6 +374,83 @@ body {
   line-height: 1.45;
 }
 
+/* WenWare — Hansı daha əvvəl olub? */
+.wen-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.wen-question {
+  text-align: center;
+  font-size: 14px;
+  color: #cbd5e1;
+  margin: 2px 0;
+}
+
+.wen-vs-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.wen-card {
+  width: 100%;
+  padding: 14px 12px;
+  border-radius: 14px;
+  border: 1px solid #2f4a75;
+  background: linear-gradient(135deg, #162947, #101c31);
+  color: #f1f5f9;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+}
+
+.wen-card:active {
+  transform: scale(0.98);
+}
+
+.wen-card:hover:not(:disabled) {
+  border-color: #38bdf8;
+}
+
+.wen-card-title {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.wen-card-year {
+  font-size: 12px;
+  color: #94a3b8;
+  font-weight: 600;
+}
+
+.wen-card.hit {
+  background: linear-gradient(135deg, #065f46, #064e3b);
+  border-color: #34d399;
+}
+
+.wen-card.miss {
+  background: linear-gradient(135deg, #7f1d1d, #5c1313);
+  border-color: #f87171;
+}
+
+.wen-vs-badge {
+  align-self: center;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #38bdf8;
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  border-radius: 999px;
+  padding: 2px 10px;
+}
+
 .hidden {
   display: none !important;
 }
